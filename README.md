@@ -1,5 +1,5 @@
 # Suspension-Tuner
-Suspension-Tuner is a desktop utility that reads your lap telemetry in MX Bikes, analyzes how the bike behaves, and automatically generates an updated .stp setup file ready to load straight into your garage. 
+Suspension-Tuner is a desktop utility that reads your lap telemetry in MX Bikes, analyzes how the bike behaves, and automatically generates an updated .stp setup file ready to load into your garage. 
 
 No more guessing clicks by feel or spending hours tweaking compression and rebound blindly.
 
