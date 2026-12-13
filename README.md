@@ -61,9 +61,10 @@ Some fields of the packet are ignored, because their values are not reliable.
 |---|---|---|
 | `ST_<track>_<bike>.stp` | The bike's setup folder in your MX Bikes profile | After each analysis that changes something. The same file is rewritten every time. |
 | `ST_<track>_<bike>.origin` | Same folder | Once: a copy of the setup you started from. It is the "origin" reference. Your own `.stp` files are never modified. |
-| `proxy_udp.ini` | MX Bikes installation folder | Only if needed. It sets `enable = 1`, `ip = 127.0.0.1:<port>` and `info = 1`. The original is first saved as `proxy_udp.ini.bak`. This can be turned off in Settings. |
+| `proxy_udp.ini` | MX Bikes installation folder | When you start listening, only if needed. It sets `enable = 1`, `ip = 127.0.0.1:<port>` and `info = 1`. See [The game's telemetry plugin](#the-games-telemetry-plugin). |
 | Settings | `%APPDATA%\SuspensionTuner\settings.json` | When you change a setting |
 | History, last screen, last session, archived sessions | `%APPDATA%\SuspensionTuner\` (`tuning_history.json`, `last_screen.json`, `raw_session.json`, `raw_channels.json`, `sessions\*.json.gz`) | After each analysis |
+| List of `proxy_udp.ini` files it changed | `%APPDATA%\SuspensionTuner\plugin_changes.json` | When it changes one, so it can put it back |
 
 **What goes into the `.stp`:**
 - By default, **suspension settings only:**
@@ -74,12 +75,35 @@ Some fields of the packet are ignored, because their values are not reliable.
 
 Each analyzed session is archived, compressed, in `sessions\`. These archives stay on your PC and are only used by the twin, as described in the twin section. You can delete the folder at any time.
 
+### The game's telemetry plugin
+
+MX Bikes sends its telemetry through its own UDP plugin, set in `proxy_udp.ini`. With **Configure MX Bikes automatically** on (the default), the tool sets it up when you click Start listening:
+- **Backup every time.** Before each change, the file as it was is copied to `proxy_udp.ini.bak`. When the file holds the tool's own earlier setting (for example after you change the port), the existing backup is kept, so it always holds the state from before Suspension Tuner.
+- **It asks before taking over.** If the plugin is already on and sends to another address (another telemetry program), nothing is changed without your OK. If you say no, listening does not start and the file is left as it is.
+- **Restore.** Settings > *Restore game plugin settings* puts the file back as it was. The installer's uninstaller does the same. A file changed since by someone else is never overwritten. If the tool had created the file, it is removed.
+- Turn the setting off to manage `proxy_udp.ini` yourself.
+
+### Listening
+
+The tool listens for the game's data on UDP port 30001 (changeable), **on this PC only** (`127.0.0.1`). Other devices on your network cannot send it data. It runs no server and opens no other port.
+
 ### Network
 
 The tool never sends your telemetry, setups or history anywhere. It contacts the internet in three cases only:
 - **Update check:** a few seconds after launch, and when you click "Check now", it reads the latest release number from the GitHub API (`api.github.com`, repository `Lilian1134/Suspension-Tuner`). It never downloads or installs anything by itself. If a newer version exists, it opens the release page in your browser.
 - **Discord:** clicking the Discord link opens it in your browser.
-- **Support:** clicking the Support button opens the Gumroad page in your browser. The tool is free and has no account, licence or locked feature.
+- **Support:** clicking the Support button opens the Gumroad page in your browser. The tool is free and has no account, licence key or locked feature.
+
+### Uninstalling
+
+- **Installer version:** uninstall it from Windows Settings > Apps. The uninstaller puts `proxy_udp.ini` back (see above), then asks whether to delete your data in `%APPDATA%\SuspensionTuner`. The setups it wrote (`ST_*.stp`, `ST_*.origin`) stay in your MX Bikes folder: they are your setups. Delete them in the garage folder if you don't want them.
+- **Zip version:** first click Settings > *Restore game plugin settings*, then delete the folder, and `%APPDATA%\SuspensionTuner` if you want.
+
+### Licence and third-party software
+
+Suspension Tuner is free of charge and closed source: see `LICENSE.txt` (included in the download). It is built with open-source software (Python, NumPy, Numba, llvmlite, Pillow, CustomTkinter, Tcl/Tk, OpenSSL and others), compiled with Nuitka. Their licences, with full texts, are in `THIRD_PARTY_NOTICES.txt`, next to the program. Settings > *Licence & credits* opens it.
+
+The program files are not code-signed yet, so Windows SmartScreen and some antivirus engines may warn about them. Check the SHA-256 published with each release against your download.
 
 ---
 
@@ -294,10 +318,12 @@ The last analysis is reloaded at startup. Cancelling a recording restores the pr
 All settings are saved automatically per user:
 - **Setups folder:** empty means the MX Bikes profile is found automatically.
 - **UDP port:** 30001.
-- **Configure the plugin automatically:** on by default.
+- **Configure MX Bikes automatically:** on by default (see [The game's telemetry plugin](#the-games-telemetry-plugin)).
+- **Restore game plugin settings:** button.
 - **Apply extras:** off by default.
 - **Discord notification:** on or off.
 - **Check for updates:** button.
+- **Licence & credits:** opens the third-party notices.
 
 ---
 
