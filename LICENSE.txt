@@ -1,0 +1,29 @@
+Suspension Tuner - Freeware Licence
+Copyright (c) 2026 Lilian1134. All rights reserved.
+
+Suspension Tuner is free software in the sense of "free of charge". Its source code is not public.
+
+1. Use. You may download, install and use Suspension Tuner for free, for any purpose, on as many computers as you like.
+   No account, key or payment is needed, and none will be asked for.
+
+2. Sharing. You may share the official, unmodified download (the installer or the zip from
+   https://github.com/Lilian1134/Suspension-Tuner/releases) as long as it stays free of charge.
+   Linking to the release page is preferred, so that people always get the latest version.
+
+3. Restrictions. You may not sell Suspension Tuner, include it in a paid product, distribute modified copies, or remove
+   this licence or the third-party notices from a copy you share.
+
+4. Your files. Suspension Tuner writes setup files (ST_*.stp) in your MX Bikes setups folder, enables the game's own
+   telemetry plugin (proxy_udp.ini, with a backup), and keeps its data in %APPDATA%\SuspensionTuner. You remain the
+   owner of your setups and data. The only internet connection it makes is a check of the GitHub release list for a
+   newer version.
+
+5. Third-party software. Suspension Tuner includes open-source components (Python, NumPy, Numba, llvmlite, Pillow,
+   CustomTkinter, Tcl/Tk, OpenSSL and others). They remain under their own licences, listed with their full texts in
+   THIRD_PARTY_NOTICES.txt. Nothing in this licence limits the rights those licences give you.
+
+6. No warranty. Suspension Tuner is provided "as is", without warranty of any kind, express or implied, including
+   fitness for a particular purpose. Setup suggestions are computed from telemetry and a simulation and may be wrong.
+   In no event shall the author be liable for any claim, damages or other liability arising from the use of the software.
+
+MX Bikes is a game by PiBoSo. Suspension Tuner is an independent tool, not made or endorsed by PiBoSo.
